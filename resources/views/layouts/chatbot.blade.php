@@ -767,7 +767,7 @@ if (typeof window.chatbotWidget === 'undefined') {
                     )?.content || '';
 
                     const response = await fetch(
-                        '{{ route('chatbot.message') }}',
+                        '/chatbot/message',
                         {
                             method: 'POST',
                             headers: {
