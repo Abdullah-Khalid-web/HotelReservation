@@ -34,24 +34,27 @@ Route::post('/chatbot/message', [ChatbotController::class, 'send'])
 | Guest Booking (no login)
 |--------------------------------------------------------------------------
 */
+/*
+|--------------------------------------------------------------------------
+| Guest Booking (no login)
+|--------------------------------------------------------------------------
+*/
 Route::middleware('throttle:20,1')->group(function () {
-    Route::get('/book',  [GuestBookingController::class, 'create'])->name('guest.book.create');
-    Route::post('/book', [GuestBookingController::class, 'store'])->name('guest.book.store');
-    Route::get('/booking/{token}', [GuestBookingController::class, 'show'])->name('guest.book.show');
+    Route::get('/book', [GuestBookingController::class, 'create'])
+        ->name('guest.book.create');
+
+    Route::post('/book', [GuestBookingController::class, 'store'])
+        ->name('guest.book.store');
+
+    Route::get('/booking/{token}', [GuestBookingController::class, 'show'])
+        ->name('guest.book.show');
+
+    Route::get('/guest-booking/search', [GuestBookingController::class, 'search'])
+        ->name('guest.book.search');
+
+    Route::get('/book/confirmation/{token}', [GuestBookingController::class, 'show'])
+        ->name('guest.book.confirmation');
 });
-
-Route::get('/book', [GuestBookingController::class, 'create'])
-    ->name('guest.book.create');
-
-Route::post('/book', [GuestBookingController::class, 'store'])
-    ->name('guest.book.store');
-
-Route::get('/guest-booking/search', [GuestBookingController::class, 'search'])
-    ->name('guest.book.search');
-
-Route::get('/book/confirmation/{token}', [GuestBookingController::class, 'show'])
-    ->name('guest.book.show');
-
 /*
 |--------------------------------------------------------------------------
 | Authenticated Routes
